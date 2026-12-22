@@ -1,0 +1,13 @@
+# Local files
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log
+
+# Browser checks
+.playwright-cli/
+output/playwright/
+playwright-report/
+test-results/
+node_modules/

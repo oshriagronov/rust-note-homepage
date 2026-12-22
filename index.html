@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rust Note — Free, offline notes for iPad and Android</title>
+    <meta
+      name="description"
+      content="Write by hand, sketch on an infinite canvas and annotate PDFs. Rust Note is a free, open-source notebook for iPad and Android tablets."
+    />
+    <link rel="icon" href="assets/logo.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="release.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"
+        ><img src="assets/logo.png" width="48" height="48" alt="" />Rust Note</a
+      >
+      <nav aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#faq">FAQ</a>
+        <a class="github" href="https://github.com/oshriagronov/rust-note">
+          <svg
+            viewBox="0 0 16 16"
+            width="21"
+            height="21"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39v-1.49c-2.23.49-2.7-.95-2.7-.95-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.88 3.76-3.66 3.96.29.25.55.74.55 1.49v2.18c0 .22.15.46.55.39A8 8 0 0 0 8 0"
+            /></svg
+          >GitHub ↗
+        </a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" id="download">
+        <svg class="plane" viewBox="0 0 240 190" aria-hidden="true">
+          <path
+            stroke-dasharray="6 9"
+            d="M-5 166C82 185 126 109 90 112S79 184 156 88"
+          />
+          <path fill="#e2edff" d="M105 53L228 9 181 106 157 71Z" />
+          <path fill="#8bbcff" d="M157 71L228 9 144 66 143 96Z" />
+          <path d="M143 96L168 87" />
+        </svg>
+        <svg class="stars" viewBox="0 0 144 134" aria-hidden="true">
+          <path
+            fill="#ffce56"
+            stroke="#f58a17"
+            d="M55 18Q53 61 90 69Q48 70 38 113Q41 74 6 63Q46 65 55 18Z"
+          />
+          <path
+            d="M113 3Q110 27 136 32Q111 31 103 56Q105 33 83 29Q107 30 113 3Z"
+          />
+          <path stroke="#ff8129" d="M107 92L99 125M87 105L120 112" />
+        </svg>
+        <h1>
+          Your notes,
+          <em
+            >your way.<svg
+              viewBox="0 0 370 24"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path d="M6 18Q144 -4 359 12Q243 6 153 20" /></svg
+          ></em>
+        </h1>
+        <p>
+          A free, open-source notebook for iPad and Android tablets.
+          <br />Write, sketch, and mark up PDFs, even offline.
+        </p>
+        <div class="actions">
+          <a
+            class="button"
+            aria-describedby="ipad-guide"
+            href="sidestore://source?url=https%3A%2F%2Fgithub.com%2Foshriagronov%2Frust-note%2Freleases%2Flatest%2Fdownload%2Fsidestore.json"
+          >
+            <img src="assets/sidestore.svg" alt="" />
+            Add to SideStore</a
+          >
+          <a
+            class="button apk"
+            href="https://github.com/oshriagronov/rust-note/releases/latest"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"
+              /></svg
+            >Download APK</a
+          >
+        </div>
+        <p id="ipad-guide">
+          <strong>On iPad?</strong> Follow the
+          <a href="https://docs.sidestore.io/docs/installation/prerequisites"
+            >SideStore setup guide</a
+          >
+          first.
+        </p>
+        <div class="tablet">
+          <img
+            src="assets/editor.webp"
+            alt="Rust Note on iPad showing an illustrated solar system study sheet and handwriting tools"
+          />
+        </div>
+      </section>
+      <section id="features">
+        <div>
+          <h2>Room for every <em>idea.</em></h2>
+          <h3>Write by hand</h3>
+          <p>
+            Use Apple Pencil, S Pen, or your finger. Switch between pens,
+            highlighters, and an eraser as you go.
+          </p>
+          <h3>Go beyond the page</h3>
+          <p>
+            Start with lined paper or spread your sketches across an infinite
+            canvas.
+          </p>
+          <h3>Keep classes organized</h3>
+          <p>
+            Import PDFs and slides, add notes in the margins, and group
+            notebooks into folders.
+          </p>
+        </div>
+        <img
+          src="assets/library.webp"
+          loading="lazy"
+          alt="Rust Note notebook library on iPad"
+        />
+      </section>
+      <section id="faq">
+        <h2>Questions?</h2>
+        <details>
+          <summary>Is Rust Note free?</summary>
+          <p>
+            Yes. Rust Note is free and
+            <a href="https://github.com/oshriagronov/rust-note">open source</a>.
+            You can use it without an account or internet connection.
+          </p>
+        </details>
+        <details>
+          <summary>How do I install it on iPad?</summary>
+          <p>
+            On iPadOS 15 or later,
+            <a href="https://docs.sidestore.io/docs/installation/install"
+              >set up SideStore</a
+            >
+            and connect its VPN. Tap
+            <a href="#download">Add to SideStore</a> above, confirm the source,
+            then select Rust Note and tap Install. For manual setup, follow the
+            <a
+              href="https://github.com/oshriagronov/rust-note/blob/main/docs/install-ipad.md"
+              >iPad guide</a
+            >.
+          </p>
+        </details>
+        <details>
+          <summary>How do I install the Android APK?</summary>
+          <p>
+            Tap Download APK on your tablet. If GitHub opens, choose the .apk
+            under Assets. Open the downloaded file and follow the
+            <a
+              href="https://github.com/oshriagronov/rust-note/blob/main/CONTRIBUTING.md#install-release-packages"
+              >installation steps</a
+            >.
+          </p>
+        </details>
+        <details>
+          <summary>Where are my notes saved?</summary>
+          <p>
+            Your notebooks stay on your device. To save an editable backup,
+            choose Share → Note. Use Restore backup to open the .rustnote file
+            on another device.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>Rust Note <a href="#download">Back to downloads ↑</a></footer>
+  </body>
+</html>
