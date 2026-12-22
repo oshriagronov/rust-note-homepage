@@ -16,6 +16,8 @@
 :root {
   --blue: #2164ed;
   --ink: #111d3c;
+  --header-height: 84px;
+  scroll-padding-top: calc(var(--header-height) + 12px);
 }
 body {
   margin: 0;
@@ -33,7 +35,6 @@ a:hover {
   color: var(--blue);
 }
 header,
-footer,
 nav,
 .brand,
 .actions,
@@ -42,12 +43,15 @@ nav,
   display: flex;
   align-items: center;
 }
-header,
-footer {
-  width: min(89%, 1220px);
-  margin: auto;
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  min-height: var(--header-height);
+  padding-inline: max(5.5%, (100% - 1220px) / 2);
   justify-content: space-between;
-  padding: 26px 0;
+  background: #fffdf8;
+  box-shadow: 0 1px 0 #111d3c12;
 }
 .brand {
   font-size: 28px;
@@ -143,18 +147,13 @@ p {
   padding: 17px 28px;
   gap: 11px;
   font-weight: 700;
-  transition: transform 0.18s;
 }
 .apk {
   background: var(--ink);
 }
-.button svg,
 .button img {
   width: 23px;
   height: 23px;
-  stroke-width: 2;
-}
-.button img {
   filter: brightness(0) invert(1);
 }
 #ipad-guide {
@@ -168,7 +167,42 @@ p {
 }
 .button:hover {
   color: white;
-  transform: translateY(-3px);
+}
+a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  a {
+    transition: color 180ms ease;
+  }
+  .button,
+  .github {
+    transition: color 180ms ease, transform 220ms ease-out, box-shadow 220ms ease-out;
+  }
+  nav a:not(.github) {
+    background: linear-gradient(currentColor, currentColor) center bottom / 0 2px no-repeat;
+    transition: color 180ms ease, background-size 220ms ease-out;
+  }
+  @media (hover: hover) {
+    nav a:not(.github):hover {
+      background-size: 100% 2px;
+    }
+    .button:hover,
+    .github:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px #111d3c26;
+    }
+  }
+  .button:active,
+  .github:active {
+    transform: scale(0.97);
+    box-shadow: none;
+    transition-duration: 90ms;
+  }
 }
 .tablet,
 #features img {
@@ -224,6 +258,24 @@ details {
   border-bottom: 1px solid #ced4de;
   padding: 21px 0;
 }
+@media (prefers-reduced-motion: no-preference) {
+  details::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 280ms ease,
+      opacity 220ms ease,
+      content-visibility 280ms allow-discrete;
+  }
+  details[open]::details-content {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .answer {
+    overflow: hidden;
+  }
+}
 summary {
   cursor: pointer;
   font-size: 20px;
@@ -234,8 +286,35 @@ details a {
   color: #1454c6;
 }
 footer {
-  border-top: 1px solid #ced4de;
-  font-weight: 700;
+  padding: clamp(42px, 5vw, 86px) 0 clamp(36px, 4vw, 68px);
+  background: var(--ink);
+  color: #fffdf8;
+  text-align: center;
+}
+footer .wordmark {
+  display: inline-block;
+  font-size: min(13vw, 176px);
+  font-weight: 1000;
+  line-height: 1;
+  letter-spacing: -0.014em;
+  padding-right: 0.014em;
+}
+footer p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28em;
+  margin: clamp(22px, 3vw, 48px) 0 0;
+  color: inherit;
+  font-size: clamp(15px, 1.55vw, 25px);
+}
+footer svg {
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: #ff842b;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
 }
 @media (max-width: 900px) {
   #features {
@@ -255,8 +334,8 @@ footer {
   }
 }
 @media (max-width: 700px) {
-  header {
-    padding: 18px 0;
+  :root {
+    --header-height: 68px;
   }
   .brand {
     font-size: 22px;
@@ -313,7 +392,6 @@ footer {
     padding: 14px 15px;
     gap: 6px;
   }
-  .button svg,
   .button img {
     width: 18px;
     height: 18px;

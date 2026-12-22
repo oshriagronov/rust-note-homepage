@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Rust Note — Free, offline notes for iPad and Android</title>
+    <title>Rust Note - Room for every idea</title>
     <meta
       name="description"
       content="Write by hand, sketch on an infinite canvas and annotate PDFs. Rust Note is a free, open-source notebook for iPad and Android tablets."
@@ -14,7 +14,7 @@
   </head>
   <body>
     <header>
-      <a class="brand" href="./"
+      <a class="brand" href="#download"
         ><img src="assets/logo.png" width="48" height="48" alt="" />Rust Note</a
       >
       <nav aria-label="Main">
@@ -85,17 +85,14 @@
             class="button apk"
             href="https://github.com/oshriagronov/rust-note/releases/latest"
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"
-              /></svg
-            >Download APK</a
+            <img src="assets/android.svg" alt="" />
+            Download APK</a
           >
         </div>
         <p id="ipad-guide">
-          <strong>On iPad?</strong> Follow the
+          <strong>Use SideStore for iPad.</strong> Follow the
           <a href="https://docs.sidestore.io/docs/installation/prerequisites"
-            >SideStore setup guide</a
+            >setup guide</a
           >
           first.
         </p>
@@ -135,49 +132,72 @@
         <h2>Questions?</h2>
         <details>
           <summary>Is Rust Note free?</summary>
-          <p>
-            Yes. Rust Note is free and
-            <a href="https://github.com/oshriagronov/rust-note">open source</a>.
-            You can use it without an account or internet connection.
-          </p>
+          <div class="answer">
+            <p>
+              Yes. Rust Note is free and
+              <a href="https://github.com/oshriagronov/rust-note">open source</a
+              >. You can use it without an account or internet connection.
+            </p>
+          </div>
         </details>
         <details>
           <summary>How do I install it on iPad?</summary>
-          <p>
-            On iPadOS 15 or later,
-            <a href="https://docs.sidestore.io/docs/installation/install"
-              >set up SideStore</a
-            >
-            and connect its VPN. Tap
-            <a href="#download">Add to SideStore</a> above, confirm the source,
-            then select Rust Note and tap Install. For manual setup, follow the
-            <a
-              href="https://github.com/oshriagronov/rust-note/blob/main/docs/install-ipad.md"
-              >iPad guide</a
-            >.
-          </p>
+          <div class="answer">
+            <p>
+              On iPadOS 15 or later,
+              <a href="https://docs.sidestore.io/docs/installation/install"
+                >set up SideStore</a
+              >
+              and connect its VPN. Tap
+              <a href="#download">Add to SideStore</a> above, confirm the
+              source, then select Rust Note and tap Install. For manual setup,
+              follow the
+              <a
+                href="https://github.com/oshriagronov/rust-note/blob/main/docs/install-ipad.md"
+                >iPad guide</a
+              >.
+            </p>
+          </div>
         </details>
         <details>
           <summary>How do I install the Android APK?</summary>
-          <p>
-            Tap Download APK on your tablet. If GitHub opens, choose the .apk
-            under Assets. Open the downloaded file and follow the
-            <a
-              href="https://github.com/oshriagronov/rust-note/blob/main/CONTRIBUTING.md#install-release-packages"
-              >installation steps</a
-            >.
-          </p>
+          <div class="answer">
+            <p>
+              Tap Download APK on your tablet. If GitHub opens, choose the .apk
+              under Assets. Open the downloaded file and follow the
+              <a
+                href="https://github.com/oshriagronov/rust-note/blob/main/CONTRIBUTING.md#install-release-packages"
+                >installation steps</a
+              >.
+            </p>
+          </div>
         </details>
         <details>
           <summary>Where are my notes saved?</summary>
-          <p>
-            Your notebooks stay on your device. To save an editable backup,
-            choose Share → Note. Use Restore backup to open the .rustnote file
-            on another device.
-          </p>
+          <div class="answer">
+            <p>
+              Your notebooks stay on your device. To save an editable backup,
+              choose Share → Note. Use Restore backup to open the .rustnote file
+              on another device.
+            </p>
+          </div>
         </details>
       </section>
     </main>
-    <footer>Rust Note <a href="#download">Back to downloads ↑</a></footer>
+    <footer>
+      <span class="wordmark">Rust Note</span>
+      <p>
+        Built for students, by students
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path
+            d="M16 1.8C5-.4-2 9 3 18Q6 23 11 28C14 31 18 31 21 28Q26 23 29 18C34 9 27-.4 16 1.8Z"
+          />
+          <path
+            d="M16 6C9 3 2 10 7 17L13 25Q16 28.5 19 25L25 17C30 10 23 3 16 6Z"
+          />
+          <path d="M16 12C13 6 7 11 11 16L16 22L21 16C25 11 19 6 16 12Z" />
+        </svg>
+      </p>
+    </footer>
   </body>
 </html>
