@@ -19,6 +19,7 @@
       >
       <nav aria-label="Main">
         <a href="#features">Features</a>
+        <a href="#benchmarks">Benchmarks</a>
         <a href="#faq">FAQ</a>
         <a class="github" href="https://github.com/oshriagronov/rust-note">
           <svg
@@ -127,6 +128,50 @@
           loading="lazy"
           alt="Rust Note notebook library on iPad"
         />
+      </section>
+      <section id="benchmarks" aria-labelledby="benchmark-title">
+        <h2 id="benchmark-title">Benchmarks</h2>
+        <div class="comparisons">
+          <article>
+            <h3>Cold start <span>20 runs per app</span></h3>
+            <p class="result">
+              <strong>73%</strong>
+              less time to first display than Notability
+            </p>
+            <table aria-label="Cold start to first display in milliseconds">
+              <thead>
+                <tr><th>App</th><th>Median (ms)</th><th>Range (ms)</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Rust Note</th><td style="--bar: 27.4%">220</td><td>175–749</td></tr>
+                <tr><th scope="row">Goodnotes**</th><td style="--bar: 61.8%">496.5</td><td>414–622</td></tr>
+                <tr><th scope="row">Notability</th><td style="--bar: 100%">803</td><td>636–3,132</td></tr>
+              </tbody>
+            </table>
+            <p>Android records the first screen it displays. The notebook library may take longer to become usable.</p>
+          </article>
+          <article>
+            <h3>Idle resources <span>3 samples per app</span></h3>
+            <p class="result"><strong>36%</strong> less resident memory than Notability with a PDF open</p>
+            <table class="idle" aria-label="Median resource use with the same PDF open">
+              <thead>
+                <tr><th>Metric</th><th>Rust Note</th><th>Notability</th><th>Goodnotes**</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">RAM (MiB)</th><td style="--bar: 12.9%">295.93</td><td style="--bar: 20.2%">464.30</td><td style="--bar: 100%">2,301.28</td></tr>
+                <tr><th scope="row">Swap (MiB)</th><td style="--bar: 7.4%">80.09</td><td style="--bar: 8.8%">95.68</td><td style="--bar: 100%">1,083.44</td></tr>
+                <tr><th scope="row">CPU (1 core)</th><td>0.000%</td><td style="--bar: 20.5%">5.873%</td><td style="--bar: 100%">28.710%</td></tr>
+              </tbody>
+            </table>
+            <p>Values are medians of three 15-second samples with page one of the same PDF visible. Rust Note’s median CPU use was below the measurement threshold.</p>
+          </article>
+        </div>
+        <p>
+          * We ran these benchmarks on a Samsung Galaxy Tab S9 running Android 17.
+          See the <a href="https://github.com/oshriagronov/rust-note/tree/main/docs/benchmarks/galaxy-tab-s9-session">Rust Note repository</a>
+          for test details, raw results, and instructions to reproduce the benchmarks.
+        </p>
+        <p>** Goodnotes opened in Samsung Internet. Its launch time measures the browser’s first screen. Shared browser processes prevented us from isolating Goodnotes’ memory and CPU use.</p>
       </section>
       <section id="faq">
         <h2>Questions?</h2>
