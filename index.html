@@ -9,8 +9,12 @@
       content="Write by hand, sketch on an infinite canvas and annotate PDFs. Rust Note is a free, open-source notebook for iPad and Android tablets."
     />
     <link rel="icon" href="assets/logo.png" />
-    <link rel="stylesheet" href="style.css" />
-    <script src="release.js" defer></script>
+    <link rel="stylesheet" href="style.css?v=apple-ipa-1" />
+    <style>
+      /* Older button styles set display: flex even on hidden links. */
+      .download-action [hidden] { display: none; }
+    </style>
+    <script src="release.js?v=apple-ipa-1" defer></script>
   </head>
   <body>
     <header>
@@ -112,6 +116,21 @@
               </svg>
               Download APK</a
             >
+            <a
+              class="button ipa" hidden
+              aria-describedby="ipa-guide"
+              href="https://github.com/oshriagronov/rust-note/releases/latest"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 3v13m-6-6 6 6 6-6M4 20h16" />
+              </svg>
+              Download IPA</a
+            >
+            <button class="apple-toggle" type="button" aria-label="Use Download IPA instead of SideStore" aria-pressed="false" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
           </div>
         </div>
         <div class="install-guides">
@@ -119,6 +138,10 @@
             <strong>Use SideStore for iPad.</strong> Follow the
             <a href="#install-ipad">setup guide</a>
             first.
+          </p>
+          <p id="ipa-guide" hidden>
+            Install the IPA with the
+            <a href="https://github.com/oshriagronov/rust-note/blob/main/docs/install-sideloadly.md">Sideloadly guide</a>.
           </p>
         </div>
         <div class="tablet">
@@ -213,18 +236,25 @@
           <summary>How do I install it on iPad?</summary>
           <div class="answer">
             <p>
-              On iPadOS 15 or later,
+              <strong>SideStore</strong> — On iPadOS 15 or later,
               <a href="https://docs.sidestore.io/docs/installation/install"
                 >set up SideStore</a
               >
               and connect its VPN. Choose Apple and tap
-              <a href="#download">Add to SideStore</a> above, confirm the
+              <a href="#download" data-install="sidestore">Add to SideStore</a> above, confirm the
               source, then select Rust Note and tap Install. For manual setup,
               follow the
               <a
                 href="https://github.com/oshriagronov/rust-note/blob/main/docs/install-ipad.md"
                 >iPad guide</a
               >.
+            </p>
+            <p>
+              <strong>Sideloadly</strong> — On your Mac or Windows PC, choose
+              Apple and click the arrow next to Add to SideStore. Click
+              <a href="#download" data-install="ipa">Download IPA</a>, then follow the
+              <a href="https://github.com/oshriagronov/rust-note/blob/main/docs/install-sideloadly.md">Sideloadly guide</a>
+              to install Rust Note on your iPad over USB.
             </p>
           </div>
         </details>

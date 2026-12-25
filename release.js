@@ -11,24 +11,48 @@ function openIpadFaq() {
 document.querySelector("#ipad-guide a").addEventListener("click", openIpadFaq);
 if (location.hash === "#install-ipad") openIpadFaq();
 
-// The static link remains usable if GitHub rate-limits the API or JS is disabled.
-async function resolveApk() {
-  const link = document.querySelector(".apk");
+const appleToggle = document.querySelector(".apple-toggle");
+const apple = document.querySelector('input[value="apple"]');
+appleToggle.hidden = false;
+
+function selectIpa(enabled) {
+  document.querySelector(".ipa").hidden = !enabled;
+  document.querySelector(".sidestore").hidden = enabled;
+  document.querySelector("#ipa-guide").hidden = !enabled;
+  document.querySelector("#ipad-guide").hidden = enabled;
+  appleToggle.setAttribute("aria-pressed", String(enabled));
+  appleToggle.title = enabled ? "Switch to SideStore" : "Switch to Download IPA";
+}
+
+selectIpa(false);
+appleToggle.addEventListener("click", () => {
+  selectIpa(appleToggle.getAttribute("aria-pressed") !== "true");
+});
+
+for (const link of ipadFaq.querySelectorAll("[data-install]")) {
+  link.addEventListener("click", () => {
+    apple.checked = true;
+    selectIpa(link.dataset.install === "ipa");
+  });
+}
+
+// Both static links point to the latest release if the API is unavailable.
+async function resolveDownloads() {
   const response = await fetch(
     "https://api.github.com/repos/oshriagronov/rust-note/releases/latest",
   );
   if (!response.ok) return;
   const { assets } = await response.json();
-  const apk = assets.find((asset) => asset.name.endsWith(".apk"));
-  if (
-    apk?.browser_download_url.startsWith(
-      link.href.replace(/latest$/, "download/"),
-    )
-  ) {
-    link.href = apk.browser_download_url;
+  for (const extension of ["apk", "ipa"]) {
+    const link = document.querySelector(`.${extension}`);
+    const asset = assets.find(({ name }) => name.endsWith(`.${extension}`));
+    const url = asset?.browser_download_url;
+    if (url?.startsWith(link.href.replace(/latest$/, "download/"))) {
+      link.href = url;
+    }
   }
 }
-resolveApk().catch(() => {
+resolveDownloads().catch(() => {
   /* Keep the release page fallback. */
 });
 

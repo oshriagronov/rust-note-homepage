@@ -196,6 +196,7 @@ p {
   opacity: 1;
 }
 .platform input {
+  z-index: 1;
   position: absolute;
   opacity: 0;
   inset: 0;
@@ -231,10 +232,13 @@ p {
   filter: brightness(0) invert(1);
 }
 .download-action {
-  background: var(--blue);
+  display: flex;
+  background: #ffffff1a;
   border-radius: 13px;
 }
 .actions .button {
+  flex: 1;
+  background: var(--blue);
   min-width: 196px;
   min-height: 52px;
   border-radius: 13px;
@@ -242,7 +246,31 @@ p {
 .install-guides {
   display: grid;
 }
-.actions:has([value="android"]:checked) .sidestore,
+.apple-toggle {
+  width: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+.apple-toggle svg {
+  vertical-align: middle;
+}
+.apple-toggle[aria-pressed="true"] svg {
+  transform: rotate(180deg);
+}
+.apple-toggle:focus-visible {
+  outline: 2px solid #89caff;
+  outline-offset: -3px;
+}
+.actions .ipa {
+  background: #6147cf;
+}
+.install-guides p {
+  grid-area: 1 / 1;
+}
+.actions:has([value="android"]:checked) :is(.sidestore, .ipa, .apple-toggle),
 .actions:has([value="apple"]:checked) .apk {
   display: none;
 }
@@ -259,6 +287,9 @@ p {
   .platform span {
     transition: max-width var(--slide), margin-left var(--slide), opacity 160ms ease;
   }
+  .apple-toggle svg {
+    transition: transform 240ms ease;
+  }
   .platform::before {
     transition: transform var(--slide);
   }
@@ -273,21 +304,27 @@ p {
     animation: reveal-install 240ms ease-out;
   }
 }
-.actions:has([value="android"]:checked) ~ .install-guides #ipad-guide {
+.actions:has([value="android"]:checked) ~ .install-guides p {
   visibility: hidden;
   animation: none;
 }
-#ipad-guide {
+:is(#ipad-guide, #ipa-guide) {
   margin: 16px auto 0;
   font-size: 15px;
 }
-#ipad-guide a {
+.install-guides a {
   color: #1454c6;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 @media (hover: hover) {
-  .download-action:hover {
+  .apple-toggle:hover {
+    background: #ffffff14;
+  }
+  .actions .ipa:hover {
+    background: #523bbd;
+  }
+  .actions .button:hover {
     background-color: #1859da;
   }
   .platform label:hover {
@@ -311,7 +348,8 @@ a:focus-visible {
   a {
     transition: color 180ms ease;
   }
-  .download-action {
+  .actions .button,
+  .apple-toggle {
     transition: background-color 180ms ease, transform 90ms ease;
   }
   .github {
@@ -326,7 +364,7 @@ a:focus-visible {
       background-size: 100% 2px;
     }
   }
-  .download-action:active,
+  .actions .button:active,
   .github:active {
     transform: scale(0.97);
     box-shadow: none;
