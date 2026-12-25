@@ -21,7 +21,7 @@
         <a href="#features">Features</a>
         <a href="#benchmarks">Benchmarks</a>
         <a href="#faq">FAQ</a>
-        <a class="github" href="https://github.com/oshriagronov/rust-note">
+        <a class="github" aria-label="Rust Note on GitHub" href="https://github.com/oshriagronov/rust-note">
           <svg
             viewBox="0 0 16 16"
             width="21"
@@ -32,7 +32,13 @@
             <path
               d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39v-1.49c-2.23.49-2.7-.95-2.7-.95-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.88 3.76-3.66 3.96.29.25.55.74.55 1.49v2.18c0 .22.15.46.55.39A8 8 0 0 0 8 0"
             /></svg
-          >GitHub ↗
+          >
+          <span class="github-stars" hidden aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M10 1 13 7 19.6 8 14.8 12.7 16 19 10 16 4 19 5.2 12.7 .4 8 7 7Z" />
+            </svg>
+          </span>
+          <span class="github-count" hidden></span>
         </a>
       </nav>
     </header>
@@ -74,29 +80,47 @@
           <br />Write, sketch, and mark up PDFs, even offline.
         </p>
         <div class="actions">
-          <a
-            class="button"
-            aria-describedby="ipad-guide"
-            href="sidestore://source?url=https%3A%2F%2Fgithub.com%2Foshriagronov%2Frust-note%2Freleases%2Flatest%2Fdownload%2Fsidestore.json"
-          >
-            <img src="assets/sidestore.svg" alt="" />
-            Add to SideStore</a
-          >
-          <a
-            class="button apk"
-            href="https://github.com/oshriagronov/rust-note/releases/latest"
-          >
-            <img src="assets/android.svg" alt="" />
-            Download APK</a
-          >
+          <div class="platform" role="radiogroup" aria-label="Platform">
+            <label>
+              <input type="radio" name="platform" value="android" checked />
+              <img src="assets/android.svg" alt="" />
+              <span>Android</span>
+            </label>
+            <label>
+              <input type="radio" name="platform" value="apple" />
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 6C11.8 3.5 14 1 16.6.7 16.8 3.3 14.6 6 12 6ZM20.7 8.5C17 10.7 17.5 15.5 21.4 17c-1 2.6-3.2 6.2-5.2 6.2-1.5 0-2.3-1-4.1-1s-2.8 1-4.1 1C5 23.2 2 16.7 2 12.8c0-4 2.5-6.7 5.8-6.7 1.7 0 3.1 1 4.2 1 1 0 2.8-1.1 4.6-1.1 1.7 0 3.2.9 4.1 2.5Z" />
+              </svg>
+              <span>Apple</span>
+            </label>
+          </div>
+          <div class="download-action">
+            <a
+              class="button sidestore"
+              aria-describedby="ipad-guide"
+              href="sidestore://source?url=https%3A%2F%2Fgithub.com%2Foshriagronov%2Frust-note%2Freleases%2Flatest%2Fdownload%2Fsidestore.json"
+            >
+              <img src="assets/sidestore.svg" alt="" />
+              Add to SideStore</a
+            >
+            <a
+              class="button apk"
+              href="https://github.com/oshriagronov/rust-note/releases/latest"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 3v13m-6-6 6 6 6-6M4 20h16" />
+              </svg>
+              Download APK</a
+            >
+          </div>
         </div>
-        <p id="ipad-guide">
-          <strong>Use SideStore for iPad.</strong> Follow the
-          <a href="https://docs.sidestore.io/docs/installation/prerequisites"
-            >setup guide</a
-          >
-          first.
-        </p>
+        <div class="install-guides">
+          <p id="ipad-guide">
+            <strong>Use SideStore for iPad.</strong> Follow the
+            <a href="#install-ipad">setup guide</a>
+            first.
+          </p>
+        </div>
         <div class="tablet">
           <img
             src="assets/editor.webp"
@@ -185,7 +209,7 @@
             </p>
           </div>
         </details>
-        <details>
+        <details id="install-ipad">
           <summary>How do I install it on iPad?</summary>
           <div class="answer">
             <p>
@@ -193,7 +217,7 @@
               <a href="https://docs.sidestore.io/docs/installation/install"
                 >set up SideStore</a
               >
-              and connect its VPN. Tap
+              and connect its VPN. Choose Apple and tap
               <a href="#download">Add to SideStore</a> above, confirm the
               source, then select Rust Note and tap Install. For manual setup,
               follow the
@@ -208,12 +232,8 @@
           <summary>How do I install the Android APK?</summary>
           <div class="answer">
             <p>
-              Tap Download APK on your tablet. If GitHub opens, choose the .apk
-              under Assets. Open the downloaded file and follow the
-              <a
-                href="https://github.com/oshriagronov/rust-note/blob/main/CONTRIBUTING.md#install-release-packages"
-                >installation steps</a
-              >.
+              Download the APK on your tablet, then open the downloaded file to
+              install Rust Note.
             </p>
           </div>
         </details>

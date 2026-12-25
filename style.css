@@ -65,10 +65,17 @@ nav {
   font-size: 16px;
 }
 .github {
-  gap: 9px;
-  border: 1.5px solid;
-  border-radius: 40px;
-  padding: 10px 20px;
+  gap: 5px;
+  min-height: 44px;
+  min-width: 80px;
+  justify-content: flex-end;
+  font-size: 15px;
+}
+.github > svg {
+  margin-right: 3px;
+}
+.github-stars svg {
+  display: block;
 }
 .hero {
   position: relative;
@@ -95,7 +102,8 @@ em {
   letter-spacing: -0.03em;
   transform: rotate(-4deg);
 }
-.hero svg {
+.hero > svg,
+em svg {
   stroke: currentColor;
   fill: none;
   stroke-linecap: round;
@@ -137,24 +145,137 @@ p {
   letter-spacing: -0.025em;
 }
 .actions {
-  justify-content: center;
-  gap: 14px;
-}
-.button {
-  background: var(--blue);
-  border-radius: 40px;
-  color: white;
-  padding: 17px 28px;
-  gap: 11px;
-  font-weight: 700;
-}
-.apk {
+  width: fit-content;
+  margin: auto;
+  padding: 7px;
+  gap: 8px;
   background: var(--ink);
+  border-radius: 19px;
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
 }
-.button img {
-  width: 23px;
-  height: 23px;
+.platform {
+  position: relative;
+  display: grid;
+  --icon-slot: 54px;
+  --slide: 310ms cubic-bezier(.22, .8, .24, 1);
+  width: 192px;
+  grid-template-columns: calc(100% - var(--icon-slot)) var(--icon-slot);
+  background: #ffffff1a;
+  border-radius: 13px;
+  padding: 4px;
+}
+.platform label,
+.actions .button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  min-height: 44px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.platform:has([value="apple"]:checked) {
+  grid-template-columns: var(--icon-slot) calc(100% - var(--icon-slot));
+}
+.platform label {
+  position: relative;
+  gap: 0;
+  padding: 0;
+}
+.platform span {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+.platform label:has(:checked) span {
+  margin-left: 8px;
+  max-width: 5em;
+  opacity: 1;
+}
+.platform input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.platform::before {
+  content: "";
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: calc(100% - 8px - var(--icon-slot));
+  border-radius: 10px;
+  background: #f6f8ff;
+}
+.platform:has([value="apple"]:checked)::before {
+  transform: translateX(var(--icon-slot));
+}
+.platform label:has(:checked) {
+  color: var(--ink);
+}
+.platform label:has(:focus-visible),
+.actions a:focus-visible {
+  outline: 2px solid #89caff;
+  outline-offset: 2px;
+}
+.actions img,
+.actions svg {
+  width: 21px;
+  height: 21px;
+}
+.sidestore img,
+.platform label:has(input:not(:checked)) img {
   filter: brightness(0) invert(1);
+}
+.download-action {
+  background: var(--blue);
+  border-radius: 13px;
+}
+.actions .button {
+  min-width: 196px;
+  min-height: 52px;
+  border-radius: 13px;
+}
+.install-guides {
+  display: grid;
+}
+.actions:has([value="android"]:checked) .sidestore,
+.actions:has([value="apple"]:checked) .apk {
+  display: none;
+}
+@keyframes reveal-install {
+  from {
+    opacity: 0;
+    translate: 0 3px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .platform {
+    transition: grid-template-columns var(--slide);
+  }
+  .platform span {
+    transition: max-width var(--slide), margin-left var(--slide), opacity 160ms ease;
+  }
+  .platform::before {
+    transition: transform var(--slide);
+  }
+  .platform label {
+    transition: color 180ms ease, background-color 180ms ease;
+  }
+  .platform img {
+    transition: filter 180ms ease;
+  }
+  .download-action .button,
+  .install-guides p {
+    animation: reveal-install 240ms ease-out;
+  }
+}
+.actions:has([value="android"]:checked) ~ .install-guides #ipad-guide {
+  visibility: hidden;
+  animation: none;
 }
 #ipad-guide {
   margin: 16px auto 0;
@@ -164,6 +285,17 @@ p {
   color: #1454c6;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+@media (hover: hover) {
+  .download-action:hover {
+    background-color: #1859da;
+  }
+  .platform label:hover {
+    background-color: #ffffff12;
+  }
+  .platform label:has(:checked):hover {
+    background-color: #2164ed12;
+  }
 }
 .button:hover {
   color: white;
@@ -179,9 +311,11 @@ a:focus-visible {
   a {
     transition: color 180ms ease;
   }
-  .button,
+  .download-action {
+    transition: background-color 180ms ease, transform 90ms ease;
+  }
   .github {
-    transition: color 180ms ease, transform 220ms ease-out, box-shadow 220ms ease-out;
+    transition: color 180ms ease, transform 220ms ease-out;
   }
   nav a:not(.github) {
     background: linear-gradient(currentColor, currentColor) center bottom / 0 2px no-repeat;
@@ -191,13 +325,8 @@ a:focus-visible {
     nav a:not(.github):hover {
       background-size: 100% 2px;
     }
-    .button:hover,
-    .github:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 18px #111d3c26;
-    }
   }
-  .button:active,
+  .download-action:active,
   .github:active {
     transform: scale(0.97);
     box-shadow: none;
@@ -350,7 +479,7 @@ footer svg {
   }
   .github {
     font-size: 14px;
-    padding: 8px 13px;
+
   }
   h1 {
     font-size: clamp(52px, 13vw, 76px);
@@ -384,17 +513,13 @@ footer svg {
     display: none;
   }
   .actions {
-    gap: 8px;
-    flex-wrap: wrap;
+    width: min(92%, 340px);
+    flex-direction: column;
+    align-items: stretch;
   }
-  .button {
-    font-size: 14px;
-    padding: 14px 15px;
-    gap: 6px;
-  }
-  .button img {
-    width: 18px;
-    height: 18px;
+  .platform {
+    width: 100%;
+    --icon-slot: 72px;
   }
   .tablet {
     margin: 32px auto 30px;
