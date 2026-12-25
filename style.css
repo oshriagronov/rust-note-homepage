@@ -308,7 +308,7 @@ p {
   visibility: hidden;
   animation: none;
 }
-:is(#ipad-guide, #ipa-guide) {
+#ipad-guide {
   margin: 16px auto 0;
   font-size: 15px;
 }

@@ -12,29 +12,22 @@ document.querySelector("#ipad-guide a").addEventListener("click", openIpadFaq);
 if (location.hash === "#install-ipad") openIpadFaq();
 
 const appleToggle = document.querySelector(".apple-toggle");
-const apple = document.querySelector('input[value="apple"]');
 appleToggle.hidden = false;
 
-function selectIpa(enabled) {
-  document.querySelector(".ipa").hidden = !enabled;
-  document.querySelector(".sidestore").hidden = enabled;
-  document.querySelector("#ipa-guide").hidden = !enabled;
-  document.querySelector("#ipad-guide").hidden = enabled;
+function selectSideStore(enabled) {
+  document.querySelector(".ipa").hidden = enabled;
+  document.querySelector(".sidestore").hidden = !enabled;
   appleToggle.setAttribute("aria-pressed", String(enabled));
-  appleToggle.title = enabled ? "Switch to SideStore" : "Switch to Download IPA";
+  appleToggle.title = enabled ? "Switch to Download IPA" : "Switch to SideStore";
 }
 
-selectIpa(false);
-appleToggle.addEventListener("click", () => {
-  selectIpa(appleToggle.getAttribute("aria-pressed") !== "true");
+selectSideStore(false);
+document.querySelector('input[value="apple"]').addEventListener("change", () => {
+  selectSideStore(false);
 });
-
-for (const link of ipadFaq.querySelectorAll("[data-install]")) {
-  link.addEventListener("click", () => {
-    apple.checked = true;
-    selectIpa(link.dataset.install === "ipa");
-  });
-}
+appleToggle.addEventListener("click", () => {
+  selectSideStore(appleToggle.getAttribute("aria-pressed") !== "true");
+});
 
 // Both static links point to the latest release if the API is unavailable.
 async function resolveDownloads() {
