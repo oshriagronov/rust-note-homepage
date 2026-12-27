@@ -1,3 +1,5 @@
+document.querySelector("#copyright-year").textContent = new Date().getFullYear();
+
 const motion = matchMedia("(prefers-reduced-motion: no-preference)");
 const screenFrame = document.querySelector(".screen");
 const poster = screenFrame.querySelector("img");

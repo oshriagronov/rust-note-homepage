@@ -361,7 +361,7 @@ a:focus-visible {
   .github {
     transition: color 180ms ease, transform 220ms ease-out;
   }
-  nav a:not(.github) {
+  header nav a:not(.github) {
     background: linear-gradient(currentColor, currentColor) center bottom / 0 2px no-repeat;
     transition: color 180ms ease, background-size 220ms ease-out;
   }
@@ -369,7 +369,7 @@ a:focus-visible {
     background-size: 100% 2px;
   }
   @media (hover: hover) {
-    nav a:not(.github):hover {
+    header nav a:not(.github):hover {
       background-size: 100% 2px;
     }
   }
@@ -673,6 +673,50 @@ footer .wordmark {
   letter-spacing: -0.014em;
   padding-right: 0.014em;
 }
+.footer-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 12px 20px;
+  width: min(89%, 1220px);
+  margin: clamp(22px, 3vw, 48px) auto 0;
+}
+footer small,
+footer nav {
+  font-size: 15px;
+  font-weight: 500;
+  color: #cbd2e4;
+}
+footer small {
+  justify-self: start;
+}
+footer nav {
+  justify-self: end;
+  gap: 24px;
+}
+footer a {
+  padding-block: 10px;
+}
+footer a:hover,
+footer a:focus-visible {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+footer a:focus-visible {
+  outline: 2px solid #82afff;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+@media (max-width: 680px) {
+  .footer-row {
+    grid-template-columns: 1fr;
+  }
+  footer small,
+  footer nav {
+    justify-self: center;
+  }
+}
 footer p {
   display: flex;
   align-items: center;
@@ -713,7 +757,7 @@ footer svg {
     width: 37px;
     height: 37px;
   }
-  nav > a:not(.github) {
+  header nav > a:not(.github) {
     display: none;
   }
   .github {
