@@ -9,7 +9,7 @@
       content="Write by hand, sketch on an infinite canvas and annotate PDFs. Rust Note is a free, open-source notebook for iPad and Android tablets."
     />
     <link rel="icon" href="assets/logo.png" />
-    <link rel="stylesheet" href="style.css?v=footer-3" />
+    <link rel="stylesheet" href="style.css?v=stylus-4" />
     <style>
       /* Older button styles set display: flex even on hidden links. */
       .download-action [hidden] { display: none; }
@@ -199,7 +199,8 @@
           <div class="pens">
             <div class="pen-switch" role="radiogroup" aria-label="Stylus">
               <label><input type="radio" name="pen" value="pencil" checked />Apple Pencil</label>
-              <label><input type="radio" name="pen" value="spen" />Samsung S Pen</label>
+              <label><input type="radio" name="pen" value="spen" /><span>Samsung </span>S Pen</label>
+              <label><input type="radio" name="pen" value="xiaomi" />Xiaomi</label>
             </div>
             <div class="pen-examples">
               <div class="pen-example pencil">
@@ -223,6 +224,17 @@
                 </svg>
                 <h3>Press the side button</h3>
                 <p>With the eraser shortcut selected, hold the side button near the screen to erase and release it to write again.</p>
+              </div>
+              <div class="pen-example xiaomi">
+                <svg viewBox="0 0 540 250" aria-hidden="true">
+                  <image class="barrel" href="assets/redmi-pen.svg" width="540" height="250"/>
+                  <g class="pen-hint">
+                    <path d="M119 119q15 10 20 36m-11-6 11 6 5-11"/>
+                    <text x="111" y="105">Tap</text>
+                  </g>
+                </svg>
+                <h3>Tap the lower button</h3>
+                <p>On Redmi Pad 2 Pro, tap the button closest to the pen tip to switch to the eraser. Tap again to restore your previous tool.</p>
               </div>
             </div>
           </div>

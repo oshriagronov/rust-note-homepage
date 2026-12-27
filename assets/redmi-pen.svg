@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 250">
+  <defs>
+    <linearGradient id="pearl" x2="0" y2="1">
+      <stop stop-color="#dedee0"/>
+      <stop offset=".13" stop-color="#fff"/>
+      <stop offset=".25" stop-color="#fafafa"/>
+      <stop offset=".27" stop-color="#eeeeef"/>
+      <stop offset=".48" stop-color="#e5e5e6"/>
+      <stop offset=".76" stop-color="#ccccce"/>
+      <stop offset=".95" stop-color="#aaa9ac"/>
+      <stop offset="1" stop-color="#bdbcc0"/>
+    </linearGradient>
+    <radialGradient id="cap" cx=".42" cy=".3" r=".68">
+      <stop stop-color="#fff"/>
+      <stop offset=".75" stop-color="#c1c1c3"/>
+      <stop offset="1" stop-color="#9c9b9e"/>
+    </radialGradient>
+    <linearGradient id="key" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".25" stop-color="#efeff0"/>
+      <stop offset=".9" stop-color="#d5d5d7"/>
+      <stop offset="1" stop-color="#bebec0"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-23.5 270 125)" stroke-width=".65">
+    <circle cx="506" cy="125" r="14" fill="url(#cap)"/>
+    <path fill="url(#pearl)" stroke="#aaa9ac" stroke-opacity=".45"
+      d="M38 119Q65 111 84 111H506Q515 124 506 139H84Q65 139 38 131Z"/>
+    <path fill="url(#pearl)" stroke="#bdbdc0" d="M38 119Q40 125 38 131L21 126Q19 125 21 124Z"/>
+    <g fill="url(#key)" stroke="#aaa9ac" stroke-width="1">
+      <rect x="128" y="118" width="40" height="12" rx="6"/>
+      <rect x="168" y="118" width="40" height="12" rx="6"/>
+    </g>
+    <text x="466" y="128" font-family="Arial, sans-serif" font-weight="bold" font-size="9" fill="#979699">REDMI</text>
+  </g>
+</svg>

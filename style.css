@@ -835,6 +835,9 @@ footer svg {
 .pens:has([value=spen]:checked) {
   background: #e0f5ef;
 }
+.pens:has([value=xiaomi]:checked) {
+  background: #ffeadb;
+}
 .pen-switch {
   background: #fff;
   padding: 4px;
@@ -844,7 +847,7 @@ footer svg {
 }
 .pen-switch label {
   position: relative;
-  padding: 11px clamp(10px, 1.4vw, 20px);
+  padding: 11px clamp(8px, 1vw, 16px);
   font-size: clamp(14px, 1.35vw, 17px);
   font-weight: 700;
   cursor: pointer;
@@ -868,14 +871,18 @@ footer svg {
   outline-offset: 3px;
 }
 .pen-example {
+  visibility: hidden;
+  opacity: 0;
   grid-area: 1 / 1;
 }
 .pen-examples {
   display: grid;
 }
-.pens:has([value=pencil]:checked) .spen,
-.pens:has([value=spen]:checked) .pencil {
-  visibility: hidden;
+.pens:has([value=pencil]:checked) .pencil,
+.pens:has([value=spen]:checked) .spen,
+.pens:has([value=xiaomi]:checked) .xiaomi {
+  visibility: visible;
+  opacity: 1;
 }
 .pen-example svg {
   width: 100%;
@@ -937,10 +944,6 @@ footer svg {
   .pen-example {
     transition: opacity .24s, visibility .24s;
   }
-  .pens:has([value=pencil]:checked) .spen,
-  .pens:has([value=spen]:checked) .pencil {
-    opacity: 0;
-  }
 }
 @media (max-width: 800px) {
   .pen-guide {
@@ -952,6 +955,11 @@ footer svg {
   #stylus h2 {
     font-size: clamp(34px, 7vw, 52px);
     margin-bottom: 30px;
+  }
+}
+@media (max-width: 370px) {
+  .pen-switch span {
+    display: none;
   }
 }
 @media (max-width: 400px) {
