@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 250">
+  <defs>
+    <linearGradient id="graphite" x2="0" y2="1">
+      <stop stop-color="#15151f"/>
+      <stop offset=".09" stop-color="#454656"/>
+      <stop offset=".21" stop-color="#505261"/>
+      <stop offset=".36" stop-color="#353643"/>
+      <stop offset=".56" stop-color="#22232e"/>
+      <stop offset=".7" stop-color="#2b2c39"/>
+      <stop offset=".86" stop-color="#393a48"/>
+      <stop offset="1" stop-color="#1b1b26"/>
+    </linearGradient>
+    <linearGradient id="button" x2="0" y2="1">
+      <stop stop-color="#797988"/>
+      <stop offset=".25" stop-color="#545666"/>
+      <stop offset=".73" stop-color="#323340"/>
+      <stop offset="1" stop-color="#1c1c26"/>
+    </linearGradient>
+    <radialGradient id="cap" cx="0" cy=".39" r="1.04">
+      <stop offset=".44" stop-color="#1b1c28" stop-opacity="0"/>
+      <stop offset="1" stop-color="#090a13" stop-opacity=".75"/>
+    </radialGradient>
+    <linearGradient id="taper">
+      <stop stop-color="#171722" stop-opacity=".53"/>
+      <stop offset="1" stop-color="#353644" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-23.5 270 125)">
+    <path fill="url(#graphite)" stroke="#101019" stroke-width="1"
+      d="M20 124q-1 1 0 2l9 2.1v-6.2Z"/>
+    <path fill="url(#graphite)" stroke="#171722" stroke-width=".95"
+      d="M29 120.2Q51 111 94 111H506a14 14 0 0 1 0 28H94q-43 0-65-9.2-2-4.8 0-9.6Z"/>
+    <path fill="url(#taper)" d="M29 120.2Q51 111 94 111v28q-43 0-65-9.2-2-4.8 0-9.6Z"/>
+    <path d="M30 120q2 4.5-.2 9.7" fill="none" stroke="#737382" stroke-width=".7"/>
+    <path d="M29 120.6q1.6 4.4-.2 8.9" fill="none" stroke="#0b0b15"/>
+    <path fill="url(#cap)" d="M506 111a14 14 0 0 1 0 28Z"/>
+    <path fill="none" d="M497 111q4 14 0 28" stroke="#11111a" stroke-width=".75"/>
+    <path fill="none" d="M498 111q4 14 0 28" stroke="#b2b2c5" stroke-opacity=".21" stroke-width=".5"/>
+    <rect x="158" y="115.8" width="50" height="10.1" rx="5" fill="#14141c" stroke="#747585" stroke-width=".5"/>
+    <rect x="159" y="116.8" width="48" height="8.1" rx="4" fill="url(#button)"/>
+    <path d="M162 117.6h42" stroke="#a4a4ad" stroke-opacity=".4" stroke-width=".6"/>
+  </g>
+</svg>

@@ -9,12 +9,13 @@
       content="Write by hand, sketch on an infinite canvas and annotate PDFs. Rust Note is a free, open-source notebook for iPad and Android tablets."
     />
     <link rel="icon" href="assets/logo.png" />
-    <link rel="stylesheet" href="style.css?v=apple-ipa-1" />
+    <link rel="stylesheet" href="style.css?v=sections-1" />
     <style>
       /* Older button styles set display: flex even on hidden links. */
       .download-action [hidden] { display: none; }
     </style>
     <script src="release.js?v=ipa-default-1" defer></script>
+    <script src="tour.js?v=sections-1" defer></script>
   </head>
   <body>
     <header>
@@ -23,6 +24,7 @@
       >
       <nav aria-label="Main">
         <a href="#features">Features</a>
+        <a href="#stylus">Stylus</a>
         <a href="#benchmarks">Benchmarks</a>
         <a href="#faq">FAQ</a>
         <a class="github" aria-label="Rust Note on GitHub" href="https://github.com/oshriagronov/rust-note">
@@ -76,7 +78,7 @@
               preserveAspectRatio="none"
               aria-hidden="true"
             >
-              <path d="M6 18Q144 -4 359 12Q243 6 153 20" /></svg
+              <path pathLength="1" d="M6 18Q144 -4 359 12Q243 6 153 20" /></svg
           ></em>
         </h1>
         <p>
@@ -140,35 +142,102 @@
         </div>
         <div class="tablet">
           <img
-            src="assets/editor.webp"
+            src="assets/editor.webp?v=toolbar-3"
             alt="Rust Note on iPad showing an illustrated solar system study sheet and handwriting tools"
           />
         </div>
       </section>
-      <section id="features">
-        <div>
-          <h2>Room for every <em>idea.</em></h2>
-          <h3>Write by hand</h3>
-          <p>
-            Use Apple Pencil, S Pen, or your finger. Switch between pens,
-            highlighters, and an eraser as you go.
-          </p>
-          <h3>Go beyond the page</h3>
-          <p>
-            Start with lined paper or spread your sketches across an infinite
-            canvas.
-          </p>
-          <h3>Keep classes organized</h3>
-          <p>
-            Import PDFs and slides, add notes in the margins, and group
-            notebooks into folders.
-          </p>
+      <section id="features" aria-labelledby="feature-title">
+        <h2 id="feature-title">Room for every <em>idea.<svg viewBox="0 0 140 16" aria-hidden="true">
+            <path pathLength="1" d="M4 12Q55 0 136 7Q81 6 43 13" />
+          </svg></em></h2>
+        <div class="tour">
+          <div class="lessons" role="group" aria-label="Notebook demos">
+            <div>
+              <h3><button data-demo="triangle" aria-pressed="true" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 21 3-12 8-4 5 5-4 8zM14 5l3-3 5 5-3 3M3 21l6-6"/><circle cx="10.5" cy="13.5" r="2"/></svg>
+                Write
+              </button></h3>
+              <p>Draw a rough triangle and hold the pen still. Rust Note straightens the sides as you watch.</p>
+            </div>
+            <div>
+              <h3><button data-demo="move-area" aria-pressed="false" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17C-3 13 2 3 12 3c13 0 13 15 0 15M10 19q-1 4-6 2"/><circle cx="10" cy="17.5" r="2"/></svg>
+                Rearrange
+              </button></h3>
+              <p>Lasso the area formula and move it up beside the triangle. The highlight goes with it.</p>
+            </div>
+            <div>
+              <h3><button data-demo="height" aria-pressed="false" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 18 9-9 3 3-9 9zM9 12l3 3M18 6l3-3m-7 2V2m5 8h3"/></svg>
+                Present
+              </button></h3>
+              <p>Circle the triangle’s height with the laser pointer. The trail fades as you finish explaining.</p>
+            </div>
+          </div>
+          <div class="preview">
+            <div class="screen">
+              <video data-src="assets/triangles.mp4" muted playsinline preload="none" aria-hidden="true"></video>
+              <img src="assets/triangle.webp" loading="lazy" alt="A hand-drawn triangle with straightened edges and a handwritten area formula" />
+            </div>
+            <div class="playback" hidden>
+              <button class="toggle-play">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
+                <span>Pause</span>
+              </button>
+              <button class="replay">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+                Replay
+              </button>
+            </div>
+          </div>
         </div>
-        <img
-          src="assets/library.webp"
-          loading="lazy"
-          alt="Rust Note notebook library on iPad"
-        />
+      </section>
+      <section id="stylus" aria-labelledby="stylus-title">
+        <h2 id="stylus-title">A shortcut at your <em>fingertips.</em></h2>
+        <div class="pen-guide">
+          <div class="pens">
+            <div class="pen-switch" role="radiogroup" aria-label="Stylus">
+              <label><input type="radio" name="pen" value="pencil" checked />Apple Pencil</label>
+              <label><input type="radio" name="pen" value="spen" />Samsung S Pen</label>
+            </div>
+            <div class="pen-examples">
+              <div class="pen-example pencil">
+                <svg viewBox="0 0 540 250" aria-hidden="true">
+                  <image class="barrel" href="assets/apple-pencil.svg?v=2" width="540" height="250"/>
+                  <g class="pen-hint">
+                    <path d="M137 70v31m-8-9 8 9 8-9M137 180v-31m-8 9 8-9 8 9"/>
+                    <text x="137" y="55">Squeeze</text>
+                  </g>
+                </svg>
+                <h3>Squeeze or double-tap</h3>
+                <p>Squeeze Apple Pencil Pro to use your shortcut. For double-tap on Pro or 2nd generation, set Double Tap to switch to the eraser in iPad settings.</p>
+              </div>
+              <div class="pen-example spen">
+                <svg viewBox="0 0 540 250" aria-hidden="true">
+                  <image class="barrel" href="assets/s-pen.svg?v=2" width="540" height="250"/>
+                  <g class="pen-hint">
+                    <path d="M177 104q11 15 11 32m-8-9 8 9 8-9"/>
+                    <text x="167" y="90">Press</text>
+                  </g>
+                </svg>
+                <h3>Press the side button</h3>
+                <p>Bring the S Pen close to the screen and press its button. With the eraser selected as your shortcut, hold to erase and release to keep writing.</p>
+              </div>
+            </div>
+          </div>
+          <div class="shortcuts">
+            <h3>Choose what your pen does</h3>
+            <ul>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 13 11-11 8 8-11 11H9l-6-6zM7 9l8 8M11 21h11"/></svg>Switch to eraser</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15l-4-4m4 4-4 4M20 17H5l4 4m-4-4 4-4"/></svg>Switch to previous tool</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h10a6 6 0 0 1 0 12H9M9 3 4 8l5 5"/></svg>Undo</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h4m4 0h8M4 17h9m4 0h3"/><circle cx="10" cy="6" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>Show tool options</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg>None</li>
+            </ul>
+            <p>In Rust Note, open <strong>Settings → Note editor → Gestures → Stylus side button</strong>.</p>
+          </div>
+        </div>
       </section>
       <section id="benchmarks" aria-labelledby="benchmark-title">
         <h2 id="benchmark-title">Benchmarks</h2>
@@ -224,6 +293,17 @@
               <a href="https://github.com/oshriagronov/rust-note">open source</a
               >. You can use it without an account or internet connection.
             </p>
+          </div>
+        </details>
+        <details>
+          <summary>Can I keep slides and handwritten notes together?</summary>
+          <div class="answer">
+            <p>
+              Yes. Import a PDF and write directly on the slides with Apple Pencil,
+              S Pen, or your finger. For extra working space, start a lined notebook
+              or an infinite canvas and keep it in the same class folder.
+            </p>
+            <img src="assets/library.webp" loading="lazy" alt="Sample notebooks and class folders in the iPad library" />
           </div>
         </details>
         <details id="install-ipad">

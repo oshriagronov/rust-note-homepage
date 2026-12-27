@@ -19,6 +19,8 @@ Open [localhost:8080](http://localhost:8080). No build step or package installat
 
 ## Maintenance
 
-Edit the page in `index.html`, the responsive styles in `style.css`, and the GitHub release lookup in `release.js`. Serve these files and `assets/` together on any static host.
+Edit the page in `index.html`, the responsive styles in `style.css`, the interactive demos in `tour.js`, and the GitHub release lookup in `release.js`. Serve these files and `assets/` together on any static host.
 
-The Rust Note icon comes from the app repository. The editor and library screenshots were captured in the iPad simulator with sample notebooks. The SideStore icon comes from [SideStore](https://sidestore.io/). The [DM Sans](assets/DM-Sans-LICENSE.txt) and [Caveat](assets/Caveat-LICENSE.txt) font licenses are included in `assets/`.
+The feature tour plays in the order of the `data-demo` buttons. Each name maps to a WebP still in `assets/`. The three chapters share one silent recording, `assets/triangles.mp4`. Keep the start times in `tour.js` aligned with the edit and use the same 1180 × 768 aspect ratio for all four files. Check that the tour pauses offscreen, advances after manual selection, and waits for Play when reduced motion is enabled.
+
+The Rust Note icon comes from the app repository. The editor, library and demo frames were captured in the iPad simulator with sample notebooks. The SideStore icon comes from [SideStore](https://sidestore.io/). The [DM Sans](assets/DM-Sans-LICENSE.txt) and [Caveat](assets/Caveat-LICENSE.txt) font licenses are included in `assets/`.
