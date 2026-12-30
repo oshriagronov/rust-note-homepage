@@ -279,7 +279,11 @@ p {
 }
 .install-guides p {
   grid-area: 1 / 1;
+  margin: 16px auto 0;
+  font-size: 15px;
 }
+.actions:has([value="android"]:checked) ~ .install-guides #ipad-guide,
+.actions:has([value="apple"]:checked) ~ .install-guides #android-guide,
 .actions:has([value="android"]:checked) :is(.sidestore, .ipa, .apple-toggle),
 .actions:has([value="apple"]:checked) .apk {
   display: none;
@@ -313,14 +317,6 @@ p {
   .install-guides p {
     animation: reveal-install 240ms ease-out;
   }
-}
-.actions:has([value="android"]:checked) ~ .install-guides p {
-  visibility: hidden;
-  animation: none;
-}
-#ipad-guide {
-  margin: 16px auto 0;
-  font-size: 15px;
 }
 .install-guides a {
   color: #1454c6;

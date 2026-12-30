@@ -9,12 +9,12 @@
       content="Write by hand, sketch on an infinite canvas and annotate PDFs. Rust Note is a free, open-source notebook for iPad and Android tablets."
     />
     <link rel="icon" href="assets/logo.png" />
-    <link rel="stylesheet" href="style.css?v=stylus-4" />
+    <link rel="stylesheet" href="style.css?v=install-guides-1" />
     <style>
       /* Older button styles set display: flex even on hidden links. */
       .download-action [hidden] { display: none; }
     </style>
-    <script src="release.js?v=ipa-default-1" defer></script>
+    <script src="release.js?v=install-guides-2" defer></script>
     <script src="tour.js?v=footer-2" defer></script>
   </head>
   <body>
@@ -111,6 +111,7 @@
             >
             <a
               class="button apk"
+              aria-describedby="android-guide"
               href="https://github.com/oshriagronov/rust-note/releases/latest"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -136,8 +137,11 @@
           </div>
         </div>
         <div class="install-guides">
+          <p id="android-guide">
+            <a href="#install-android">How do I install it on an Android tablet?</a>
+          </p>
           <p id="ipad-guide">
-            <a href="#install-ipad">Compare iPad installation options</a>
+            <a href="#install-ipad">How do I install it on iPad?</a>
           </p>
         </div>
         <div class="tablet">
@@ -341,35 +345,24 @@
           <summary>How do I install it on iPad?</summary>
           <div class="answer">
             <p>
-              Both options require iPadOS 15 or later. With a free Apple Account,
-              Rust Note’s signature expires every 7 days.
+              We recommend <strong>Sideloadly</strong> for the easiest setup.
+              Connect your iPad to a Mac or Windows PC with a USB cable, then
+              follow the <a href="https://github.com/oshriagronov/rust-note/blob/main/docs/install-sideloadly.md">Sideloadly setup guide</a>.
             </p>
             <p>
-              <strong>SideStore</strong><br />
-              SideStore can renew Rust Note in the background
-              on your iPad over Wi-Fi with the SideStore VPN connected. After
-              setup, you don’t need a computer. If the automatic refresh fails,
-              open SideStore and tap <strong>My Apps → Refresh All</strong>
-              before either app expires.
+              With a free Apple Account, you’ll need to refresh Rust Note every
+              7 days to keep using it. Sideloadly can do this automatically
+              when your computer is awake and on the same Wi-Fi as your iPad.
             </p>
             <p>
-              <a href="https://github.com/oshriagronov/rust-note/blob/main/docs/install-ipad.md">SideStore setup guide</a>
-            </p>
-            <p>
-              <strong>Sideloadly</strong> (recommended for easier setup)<br />
-              Install Rust Note over USB from a Mac or Windows PC, then
-              enable <strong>AutoRefresh</strong> and Wi-Fi sync.
-              Near expiry, Sideloadly tries to renew Rust Note automatically
-              when your computer is awake, its background service is running
-              and both devices are on the same Wi-Fi network. No VPN is required.
-            </p>
-            <p>
-              <a href="https://github.com/oshriagronov/rust-note/blob/main/docs/install-sideloadly.md">Sideloadly setup guide</a>
+              Prefer to refresh directly on your iPad after setup? Follow the
+              <a href="https://github.com/oshriagronov/rust-note/blob/main/docs/install-ipad.md">SideStore setup guide</a>.
+              Both options require iPadOS 15 or later.
             </p>
           </div>
         </details>
-        <details>
-          <summary>How do I install the Android APK?</summary>
+        <details id="install-android">
+          <summary>How do I install it on an Android tablet?</summary>
           <div class="answer">
             <p>
               Download the APK on your tablet, then open the downloaded file to

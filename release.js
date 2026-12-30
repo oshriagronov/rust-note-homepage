@@ -3,13 +3,13 @@ if (/iPad|iPhone|iPod/.test(navigator.userAgent) ||
   document.querySelector('input[value="apple"]').checked = true;
 }
 
-const ipadFaq = document.querySelector("#install-ipad");
-function openIpadFaq() {
-  ipadFaq.open = true;
+for (const link of document.querySelectorAll(".install-guides a")) {
+  const faq = document.querySelector(link.hash);
+  link.addEventListener("click", () => {
+    faq.open = true;
+  });
+  if (location.hash === link.hash) faq.open = true;
 }
-
-document.querySelector("#ipad-guide a").addEventListener("click", openIpadFaq);
-if (location.hash === "#install-ipad") openIpadFaq();
 
 const appleToggle = document.querySelector(".apple-toggle");
 appleToggle.hidden = false;
